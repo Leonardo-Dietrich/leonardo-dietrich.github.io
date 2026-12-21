@@ -2,47 +2,446 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Leonardo Dietrich</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leonardo Dietrich | Investment Research</title>
+
     <style>
-    body{
-    background-color: #ffffff;
-    color: #14283f;
-    font-family: "Times New Roman", serif;
-    max-width: 1000px;
-        margin: 80px auto;
-        padding: 0 30px;
-    }
+        :root {
+            --navy: #14283f;
+            --gold: #a38b56;
+            --white: #ffffff;
+            --gray: #58616c;
+            --border: #dce0e5;
+        }
 
-    h1 {
-        font-size: 56px;
-        letter-spacing: -2px;
-    }
+        * {
+            box-sizing: border-box;
+        }
 
-    h2 {
-        border-bottom: 1px solid #d0d5db;
-        padding-bottom: 12px;
-        margin-top: 50px;
-    }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 40px;
+        }
 
-    p {
-        line-height: 1.7;
-    }
-</style>
+        body {
+            margin: 0;
+            background: var(--white);
+            color: var(--navy);
+            font-family: "Times New Roman", Times, serif;
+            font-size: 18px;
+            line-height: 1.65;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 0 40px;
+        }
+
+        /* Navigation */
+
+        header {
+            border-top: 5px solid var(--navy);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            gap: 24px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Homepage */
+
+        .hero {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .eyebrow {
+            color: #806c43;
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: clamp(42px, 6vw, 80px);
+            font-weight: normal;
+            letter-spacing: -2px;
+            line-height: 1.05;
+            margin: 25px 0;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            color: var(--gray);
+            margin: 0;
+        }
+
+        .hero-description {
+            max-width: 650px;
+            margin-top: 28px;
+            color: var(--gray);
+        }
+
+        .button {
+            display: inline-block;
+            background: var(--navy);
+            color: white;
+            padding: 12px 26px;
+            margin-top: 12px;
+            font-size: 16px;
+            transition: background 0.2s;
+        }
+
+        .button:hover {
+            background: #294866;
+        }
+
+        /* Sections */
+
+        section {
+            padding: 65px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h2 {
+            font-size: 38px;
+            font-weight: normal;
+            letter-spacing: -1px;
+            margin: 0 0 25px;
+        }
+
+        h3 {
+            font-size: 25px;
+            font-weight: normal;
+            margin: 0 0 8px;
+        }
+
+        .section-description {
+            color: var(--gray);
+            max-width: 750px;
+        }
+
+        /* Research projects */
+
+        .project {
+            padding: 30px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .project-category {
+            font-size: 13px;
+            color: #806c43;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .project p {
+            color: var(--gray);
+            max-width: 750px;
+            margin: 8px 0 16px;
+        }
+
+        details summary {
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--navy);
+            text-decoration: underline;
+            text-underline-offset: 5px;
+        }
+
+        details[open] {
+            margin-bottom: 15px;
+        }
+
+        /* Credentials */
+
+        .credential {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 20px;
+            padding: 20px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .credential-name {
+            font-size: 20px;
+        }
+
+        .issuer {
+            color: var(--gray);
+            font-size: 16px;
+        }
+
+        /* Footer */
+
+        footer {
+            background: var(--navy);
+            color: white;
+            padding: 40px 0;
+        }
+
+        footer p {
+            font-size: 14px;
+            color: #cbd3dd;
+            margin: 5px 0;
+        }
+
+        a:focus-visible,
+        summary:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 5px;
+        }
+
+        /* Mobile layout */
+
+        @media (max-width: 650px) {
+            .container {
+                padding: 0 24px;
+            }
+
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .nav-links {
+                gap: 20px;
+                font-size: 15px;
+                flex-wrap: wrap;
+            }
+
+            .hero {
+                padding: 65px 0;
+            }
+
+            section {
+                padding: 45px 0;
+            }
+
+            .credential {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            h2 {
+                font-size: 32px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+    </style>
 </head>
+
 <body>
-    <nav>
-    <a href="#about">About</a>
-    <a href="#research">Research</a>
-    <a href="#credentials">Credentials</a>
-</nav>
-    <h1>Leonardo Dietrich</h1>
-    <p>Independent Investment Research</p>
 
-    <h2>About Me</h2>
+    <header>
+        <div class="container">
+            <nav>
+                <a class="logo" href="#">LD.</a>
 
-    <h2>Research & Projects</h2>
+                <div class="nav-links">
+                    <a href="#about">About</a>
+                    <a href="#research">Research</a>
+                    <a href="#credentials">Credentials</a>
+                </div>
+            </nav>
+        </div>
+    </header>
 
-    <h2>Credentials</h2>
+    <main class="container">
+
+        <div class="hero">
+
+            <span class="eyebrow">
+                Independent Investment Research
+            </span>
+
+            <h1>Leonardo Dietrich.</h1>
+
+            <p class="subtitle">
+                Private Equity & Investment Analysis
+            </p>
+
+            <p class="hero-description">
+                A personal portfolio of independent financial research,
+                business valuations and financial modeling projects.
+            </p>
+
+            <a href="#research" class="button">
+                Explore Research
+            </a>
+
+        </div>
+
+        <section id="about">
+
+            <h2>About Me</h2>
+
+            <p class="section-description">
+                I am a student interested in private equity,
+                investment analysis and entrepreneurship.
+                Through independent projects, I am developing
+                my understanding of financial modeling,
+                business valuation and investment decisions.
+            </p>
+
+        </section>
+
+        <section id="research">
+
+            <h2>Selected Research</h2>
+
+            <article class="project">
+
+                <div class="project-category">
+                    Equity Research
+                </div>
+
+                <h3>Apple vs. Microsoft</h3>
+
+                <p>
+                    A comparative financial analysis examining
+                    earnings growth, financial performance
+                    and relative valuation.
+                </p>
+
+                <details>
+                    <summary>Project overview</summary>
+                    <p>
+                        This project compares financial statements,
+                        earnings per share and price-to-earnings
+                        ratios to evaluate the two companies.
+                    </p>
+                    <!-- Add your research report link here -->
+                </details>
+
+            </article>
+
+            <article class="project">
+
+                <div class="project-category">
+                    Financial Modeling
+                </div>
+
+                <h3>Alphabet — DCF Valuation</h3>
+
+                <p>
+                    An independent discounted cash flow model
+                    exploring Alphabet's intrinsic value.
+                </p>
+
+                <details>
+                    <summary>Project overview</summary>
+                    <p>
+                        This project explores how future cash flows,
+                        discount rates and valuation assumptions
+                        influence estimated business value.
+                    </p>
+                    <!-- Add your Excel model link here -->
+                </details>
+
+            </article>
+
+            <article class="project">
+
+                <div class="project-category">
+                    Private Equity · Planned Project
+                </div>
+
+                <h3>Acquisition Case Study</h3>
+
+                <p>
+                    A future project examining business acquisitions,
+                    leveraged buyouts and value creation.
+                </p>
+
+            </article>
+
+        </section>
+
+        <section id="credentials">
+
+            <h2>Credentials</h2>
+
+            <div class="credential">
+                <span class="credential-name">
+                    Audit & Assurance Job Simulation
+                </span>
+                <span class="issuer">KPMG · Forage</span>
+            </div>
+
+            <div class="credential">
+                <span class="credential-name">
+                    Goldman Sachs Job Simulation
+                </span>
+                <span class="issuer">Goldman Sachs · Forage</span>
+            </div>
+
+            <div class="credential">
+                <span class="credential-name">
+                    AI Foundations
+                </span>
+                <span class="issuer">OpenAI Academy</span>
+            </div>
+
+            <div class="credential">
+                <span class="credential-name">
+                    Agents and Workflows
+                </span>
+                <span class="issuer">OpenAI Academy</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+
+            <strong>Leonardo Dietrich</strong>
+
+            <p>Independent Investment Research</p>
+
+            <p>Research presented for educational purposes.</p>
+
+            <p>&copy; 2026 Leonardo Dietrich.</p>
+
+        </div>
+    </footer>
+
 </body>
 </html>
-<p>Write your introduction here</p>
