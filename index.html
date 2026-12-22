@@ -3,20 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#521F2C">
 
-<title>Leonardo Dietrich | Investment Research</title>
+<title>Leonardo Dietrich | Research Portfolio</title>
 
-<meta name="description" content="Independent investment research, financial modeling and business valuation by Leonardo Dietrich.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 
 :root {
-    --navy: #10243a;
-    --gold: #b6a078;
-    --paper: #faf9f6;
-    --white: #ffffff;
-    --muted: #59616b;
-    --border: #deded8;
+    --burgundy: #521F2C;
+    --ivory: #F4EFE4;
+    --gold: #B79B69;
+    --ink: #302A28;
+    --muted: #665A53;
+    --line: #D2C6AD;
 }
 
 * {
@@ -25,21 +26,39 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 40px;
 }
 
 body {
     margin: 0;
-    background: var(--paper);
-    color: var(--navy);
-    font-family: "Times New Roman", Times, serif;
-    font-size: 18px;
-    line-height: 1.65;
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: "Cormorant Garamond", "Times New Roman", serif;
+    font-size: 20px;
+    line-height: 1.6;
 }
 
 a {
-    color: inherit;
+    color: var(--burgundy);
     text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 5px;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+h1, h2, h3 {
+    color: var(--burgundy);
+    font-weight: 500;
+    line-height: 1.1;
 }
 
 .container {
@@ -50,383 +69,338 @@ a {
 /* NAVIGATION */
 
 header {
-    background: var(--navy);
-    color: white;
-    border-bottom: 1px solid #ffffff20;
+    border-top: 5px solid var(--burgundy);
+    border-bottom: 1px solid var(--line);
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 90px;
+    gap: 25px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--burgundy);
+}
+
+.brand img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+}
+
+.brand span {
+    font-size: 30px;
+    letter-spacing: 2px;
 }
 
 nav {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 26px 0;
-    gap: 24px;
+    gap: 32px;
 }
 
-.logo {
-    font-size: 27px;
+nav a {
+    font-size: 19px;
+}
+
+/* HOMEPAGE */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    align-items: center;
+    gap: 60px;
+    padding: 95px 0;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 7vw, 100px);
+    letter-spacing: -3px;
+    line-height: 0.98;
+}
+
+.subtitle {
+    color: var(--burgundy);
+    font-size: 29px;
+    margin-top: 24px;
+    line-height: 1.3;
+}
+
+.gold-line {
+    width: 80px;
+    height: 2px;
+    background: var(--gold);
+    margin: 28px 0;
+}
+
+.introduction {
+    font-size: 23px;
+    max-width: 590px;
+    line-height: 1.45;
+}
+
+.emblem {
+    border-left: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+}
+
+.emblem img {
+    width: 220px;
+    max-width: 80%;
+}
+
+.emblem p {
+    font-size: 65px;
+    color: var(--burgundy);
+    letter-spacing: 5px;
+    line-height: 1.2;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    scroll-margin-top: 30px;
+}
+
+.section {
+    border-top: 1px solid var(--gold);
+    padding: 65px 0;
+}
+
+.section h2 {
+    font-size: 43px;
     letter-spacing: -1px;
 }
 
-.logo span {
-    color: var(--gold);
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    font-size: 16px;
-}
-
-.nav-links a {
-    transition: color 0.2s;
-}
-
-.nav-links a:hover {
-    color: var(--gold);
-}
-
-/* HERO */
-
-.hero {
-    background: var(--navy);
-    color: white;
-    padding: 95px 0 100px;
-}
-
-.hero-layout {
+.two-column {
     display: grid;
-    grid-template-columns: 1.6fr 1fr;
-    align-items: end;
-    gap: 85px;
+    grid-template-columns: 1fr 2.25fr;
+    gap: 45px;
 }
 
-.eyebrow {
-    color: var(--gold);
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    font-size: 13px;
+.section-content {
+    font-size: 23px;
+    line-height: 1.5;
 }
 
-h1 {
-    font-size: clamp(52px, 7vw, 96px);
-    font-weight: normal;
-    letter-spacing: -3px;
-    line-height: 0.98;
-    margin: 25px 0;
+.section-content p + p {
+    margin-top: 20px;
 }
 
-.hero-subtitle {
-    color: #d1d9e3;
-    font-size: 24px;
-    margin: 0;
+/* RESEARCH */
+
+.research-heading {
+    margin-bottom: 30px;
 }
 
-.hero-info {
-    padding-left: 30px;
-    border-left: 1px solid var(--gold);
-}
-
-.hero-info p {
-    color: #d1d9e3;
-    font-size: 19px;
-    margin: 0 0 24px;
-}
-
-.button {
-    display: inline-block;
-    background: var(--navy);
-    color: white;
-    padding: 12px 24px;
-    font-size: 16px;
-    transition: background 0.2s;
-}
-
-.button:hover {
-    background: #29445f;
-}
-
-.button-light {
-    color: var(--navy);
-    background: var(--paper);
-}
-
-.button-light:hover {
-    background: #e3dac8;
-}
-
-/* GENERAL SECTION STYLING */
-
-section {
-    padding: 76px 0;
-}
-
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 20px;
-    margin-bottom: 34px;
-    gap: 20px;
-}
-
-h2 {
-    font-weight: normal;
-    font-size: 42px;
-    letter-spacing: -1.5px;
-    line-height: 1.15;
-    margin: 0;
-}
-
-h3 {
-    font-weight: normal;
-    font-size: 29px;
-    line-height: 1.2;
-    letter-spacing: -0.5px;
-    margin: 0 0 14px;
-}
-
-p {
-    margin: 0 0 18px;
-}
-
-/* RESEARCH PORTFOLIO */
-
-.research-grid {
+.research-project {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    grid-template-columns: 1fr 1.5fr auto;
+    gap: 35px;
+    align-items: start;
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
 }
 
-.project {
-    border: 1px solid var(--border);
-    background: white;
-    display: flex;
-    flex-direction: column;
+.research-project:last-child {
+    border-bottom: 1px solid var(--line);
 }
 
-.project-cover {
-    min-height: 220px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 30px;
-}
-
-.apple-cover {
-    background: #e9e8e3;
-    color: var(--navy);
-}
-
-.google-cover {
-    background: #263e56;
-    color: white;
-}
-
-.cover-label {
-    font-size: 13px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.ticker {
-    font-size: clamp(38px, 4vw, 56px);
-    line-height: 1.1;
-    letter-spacing: -2px;
-}
-
-.ticker-caption {
-    font-size: 16px;
-    opacity: 0.8;
-}
-
-.project-body {
-    padding: 30px;
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.project-type {
-    color: #806b42;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 1.8px;
-    margin-bottom: 14px;
-}
-
-.project-body p {
+.category {
+    display: block;
     color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.research-project h3 {
+    font-size: 32px;
+}
+
+.research-project p {
+    font-size: 21px;
+    line-height: 1.45;
 }
 
 .project-link {
-    border-bottom: 1px solid var(--navy);
+    display: inline-block;
+    margin-top: 16px;
+    border-bottom: 1px solid var(--gold);
     padding-bottom: 4px;
-    margin-top: auto;
-    font-size: 17px;
+    font-size: 18px;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
-.project-link:hover {
-    color: #806b42;
-    border-color: #806b42;
-}
-
-/* FUTURE RESEARCH */
-
-.planned-project {
-    display: grid;
-    grid-template-columns: 1fr 1.3fr;
-    gap: 45px;
-    border-top: 1px solid var(--border);
-    margin-top: 40px;
-    padding-top: 32px;
-}
-
-.planned-project p {
+.planned {
     color: var(--muted);
-}
-
-/* ABOUT */
-
-.about-section {
-    background: #eeede8;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-}
-
-.about-layout {
-    display: grid;
-    grid-template-columns: 1fr 1.6fr;
-    gap: 90px;
-}
-
-.about-text {
-    font-size: 22px;
-    line-height: 1.65;
-}
-
-.about-text p:last-child {
-    margin-bottom: 0;
+    font-size: 18px;
+    font-style: italic;
+    margin-top: 16px;
 }
 
 /* CREDENTIALS */
 
 .credential {
     display: grid;
-    grid-template-columns: 1.8fr 1fr auto;
+    grid-template-columns: 1fr auto;
     align-items: center;
-    gap: 20px;
-    padding: 26px 0;
-    border-bottom: 1px solid var(--border);
+    gap: 25px;
+    padding: 23px 0;
+    border-bottom: 1px solid var(--line);
 }
 
-.credential-name {
-    font-size: 21px;
-    line-height: 1.3;
+.credential:first-child {
+    padding-top: 0;
+}
+
+.credential h3 {
+    font-size: 26px;
 }
 
 .issuer {
-    font-size: 16px;
     color: var(--muted);
+    font-size: 18px;
+    margin-top: 5px;
 }
 
-.certificate-link {
-    font-size: 15px;
-    text-decoration: underline;
-    text-underline-offset: 5px;
+.credential a {
+    font-size: 18px;
+    border-bottom: 1px solid var(--gold);
+    white-space: nowrap;
 }
 
-.certificate-link:hover {
-    color: #806b42;
-}
-
-/* FOOTER */
+/* CONTACT AND FOOTER */
 
 footer {
-    background: var(--navy);
-    color: white;
-    padding: 45px 0;
-    border-top: 3px solid var(--gold);
+    background: var(--burgundy);
+    color: var(--ivory);
+    padding: 55px 0 25px;
 }
 
-.footer-layout {
+footer h2 {
+    color: var(--ivory);
+    font-size: 43px;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 40px;
+}
+
+.contact-details a {
+    display: block;
+    color: var(--ivory);
+    font-size: 23px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--gold);
+    padding-top: 20px;
+    margin-top: 40px;
     display: flex;
     justify-content: space-between;
-    gap: 30px;
-}
-
-.footer-name {
-    font-size: 25px;
-    margin-bottom: 6px;
-}
-
-footer p {
-    color: #bac5d2;
-    font-size: 14px;
-    margin: 5px 0;
-}
-
-.footer-link {
+    gap: 15px;
     font-size: 16px;
-    text-decoration: underline;
-    text-underline-offset: 5px;
 }
 
-a:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 5px;
-}
+/* MOBILE VERSION */
 
-/* MOBILE RESPONSIVENESS */
+@media (max-width: 760px) {
 
-@media (max-width: 800px) {
+    .container {
+        width: 90%;
+    }
 
-    nav {
-        align-items: flex-start;
-        flex-direction: column;
+    .navigation {
+        flex-wrap: wrap;
+        padding: 15px 0;
         gap: 15px;
     }
 
-    .nav-links {
-        gap: 20px;
+    nav {
+        gap: 18px;
         flex-wrap: wrap;
     }
 
+    nav a {
+        font-size: 17px;
+    }
+
     .hero {
-        padding: 65px 0;
-    }
-
-    .hero-layout,
-    .research-grid,
-    .about-layout,
-    .planned-project {
         grid-template-columns: 1fr;
-        gap: 28px;
+        padding: 50px 0;
+        gap: 30px;
     }
 
-    .hero-info {
-        padding-left: 20px;
+    .hero h1 {
+        font-size: 58px;
     }
 
-    section {
-        padding: 48px 0;
+    .subtitle {
+        font-size: 25px;
     }
 
-    h2 {
-        font-size: 34px;
+    .emblem {
+        display: none;
+    }
+
+    .two-column,
+    .research-project,
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .section {
+        padding: 40px 0;
+    }
+
+    .section h2 {
+        font-size: 36px;
+    }
+
+    .section-content {
+        font-size: 21px;
+    }
+
+    .project-link {
+        justify-self: start;
+        margin-top: 0;
+    }
+
+    .credential h3 {
+        font-size: 23px;
     }
 
     .credential {
-        grid-template-columns: 1fr;
-        gap: 8px;
+        gap: 15px;
     }
 
-    .footer-layout {
+    .credential a {
+        font-size: 16px;
+    }
+
+    .footer-bottom {
         flex-direction: column;
     }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -438,337 +412,242 @@ a:focus-visible {
 </style>
 </head>
 
-<body>
+<body id="top">
 
 <!-- NAVIGATION -->
 
 <header>
-    <div class="container">
+    <div class="container navigation">
 
-        <nav>
-            <a href="#" class="logo">LD<span>.</span></a>
+        <a href="#top" class="brand" aria-label="Homepage">
+            <img src="lion.png" alt="">
+            <span>LFD</span>
+        </a>
 
-            <div class="nav-links">
-                <a href="#research">Research</a>
-                <a href="#about">About</a>
-                <a href="#credentials">Credentials</a>
-
-                <a href="https://www.linkedin.com/in/leonardodietrich1012/"
-                   target="_blank" rel="noopener">
-                    LinkedIn
-                </a>
-            </div>
+        <nav aria-label="Main navigation">
+            <a href="#about">About</a>
+            <a href="#research">Research</a>
+            <a href="#credentials">Credentials</a>
+            <a href="#contact">Contact</a>
         </nav>
 
     </div>
 </header>
 
-<main>
+<main class="container">
 
 <!-- HOMEPAGE -->
 
-<div class="hero">
-    <div class="container hero-layout">
+<section class="hero">
 
-        <div>
-            <div class="eyebrow">
-                Independent Investment Research
-            </div>
+    <div>
 
-            <h1>Leonardo<br>Dietrich.</h1>
+        <h1>Leonardo<br>Dietrich</h1>
 
-            <p class="hero-subtitle">
-                Private Equity &amp; Investment Analysis
-            </p>
-        </div>
+        <p class="subtitle">
+            Investment Analysis &amp; Financial Modeling
+        </p>
 
-        <div class="hero-info">
+        <div class="gold-line"></div>
 
-            <p>
-                A portfolio of independent financial research,
-                business valuations and financial modeling projects.
-            </p>
-
-            <a href="#research" class="button button-light">
-                Selected Research
-            </a>
-
-        </div>
+        <p class="introduction">
+            I am a high school student interested in
+            financial modeling, analyzing investment
+            opportunities and how business decisions
+            are made.
+        </p>
 
     </div>
-</div>
 
-<!-- RESEARCH -->
-
-<section id="research">
-    <div class="container">
-
-        <div class="section-heading">
-            <h2>Selected Research</h2>
-        </div>
-
-        <div class="research-grid">
-
-            <!-- APPLE VS MICROSOFT -->
-
-            <article class="project">
-
-                <div class="project-cover apple-cover">
-
-                    <div class="cover-label">
-                        Comparative Company Analysis
-                    </div>
-
-                    <div>
-                        <div class="ticker">AAPL / MSFT</div>
-
-                        <div class="ticker-caption">
-                            Apple Inc. &amp; Microsoft Corporation
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="project-body">
-
-                    <div class="project-type">
-                        Equity Research
-                    </div>
-
-                    <h3>Apple vs. Microsoft</h3>
-
-                    <p>
-                        A comparative financial analysis examining
-                        earnings growth, financial performance
-                        and relative valuation using company filings.
-                    </p>
-
-                    <a class="project-link"
-                       href="https://docs.google.com/spreadsheets/d/12ydJZIvOzS6FyDAVc4tgEcLSh_4FjWrCjGzKkf0Y75A/edit?usp=sharing"
-                       target="_blank" rel="noopener">
-                        View Financial Analysis
-                    </a>
-
-                </div>
-
-            </article>
-
-            <!-- ALPHABET DCF -->
-
-            <article class="project">
-
-                <div class="project-cover google-cover">
-
-                    <div class="cover-label">
-                        Discounted Cash Flow Valuation
-                    </div>
-
-                    <div>
-                        <div class="ticker">GOOGL</div>
-
-                        <div class="ticker-caption">
-                            Alphabet Inc.
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="project-body">
-
-                    <div class="project-type">
-                        Financial Modeling
-                    </div>
-
-                    <h3>Alphabet — DCF Model</h3>
-
-                    <p>
-                        An independent valuation model exploring
-                        intrinsic value through projected cash flows,
-                        discount rates and long-term assumptions.
-                    </p>
-
-                    <a class="project-link"
-                       href="https://1drv.ms/x/c/3bd2225a9be6ab77/IQA387b5uypbTrSv5sG3FKiaAa8eX6_T2KWQi4L1RweZ1UM?e=q1vJVO"
-                       target="_blank" rel="noopener">
-                        View DCF Model
-                    </a>
-
-                </div>
-
-            </article>
-
-        </div>
-
-        <!-- FUTURE PROJECT -->
-
-        <div class="planned-project">
-
-            <div>
-                <div class="project-type">
-                    Planned Research
-                </div>
-
-                <h3>Private Equity Acquisition Study</h3>
-            </div>
-
-            <p>
-                A future case study examining acquisition valuation,
-                leveraged buyout modeling, operational improvements
-                and potential investment returns.
-            </p>
-
-        </div>
-
+    <div class="emblem" aria-hidden="true">
+        <img src="lion.png" alt="">
+        <p>LFD</p>
     </div>
+
 </section>
 
-<!-- ABOUT -->
+<!-- ABOUT ME -->
 
-<section id="about" class="about-section">
+<section id="about" class="section two-column">
 
-    <div class="container about-layout">
+    <h2>About Me</h2>
 
-        <div>
-            <h2>About Me</h2>
-        </div>
+    <div class="section-content">
 
-        <div class="about-text">
+        <p>
+            Finance and private equity interest me because
+            I can see how money moves and what drives business
+            decisions. I am also interested in the inner
+            workings of businesses, how they function
+            and how they are valued.
+        </p>
 
-            <!-- Replace this paragraph with your own writing -->
-
-            <p>
-                I am a student with an interest in private equity,
-                investment analysis and entrepreneurship.
-            </p>
-
-            <p>
-                My independent research explores how businesses
-                operate, generate cash and create long-term value.
-                I am developing my financial modeling and analytical
-                skills through practical company research.
-            </p>
-
-        </div>
+        <p>
+            I am learning leveraged buyout models,
+            the acquisition process and how to evaluate
+            investment opportunities. I am also learning
+            about value investing. I am pursuing the next
+            steps in my finance career, hoping to gain
+            real work experience and broaden my knowledge.
+        </p>
 
     </div>
+
+</section>
+
+<!-- RESEARCH AND PROJECTS -->
+
+<section id="research" class="section">
+
+    <h2 class="research-heading">Research &amp; Projects</h2>
+
+    <!-- APPLE VS MICROSOFT -->
+
+    <article class="research-project">
+
+        <div>
+            <span class="category">Comparative Equity Research</span>
+            <h3>Apple vs. Microsoft</h3>
+        </div>
+
+        <p>
+            I analyzed Apple's financial statements in its
+            SEC 10-K filings and learned how to dissect,
+            read and use the figures provided. Based on my
+            analysis, I concluded that Microsoft was the
+            more attractive investment option.
+        </p>
+
+        <a class="project-link"
+           href="https://docs.google.com/spreadsheets/d/12ydJZIvOzS6FyDAVc4tgEcLSh_4FjWrCjGzKkf0Y75A/edit?usp=sharing"
+           target="_blank" rel="noopener noreferrer">
+           View Research ↗
+        </a>
+
+    </article>
+
+    <!-- ALPHABET DCF -->
+
+    <article class="research-project">
+
+        <div>
+            <span class="category">Discounted Cash Flow</span>
+            <h3>Alphabet (GOOGL)</h3>
+        </div>
+
+        <p>
+            My objective in the Alphabet DCF model was to
+            understand the inner workings of the business
+            and its estimated potential by determining
+            what the company's future cash flows are worth today.
+        </p>
+
+        <a class="project-link"
+           href="https://1drv.ms/x/c/3bd2225a9be6ab77/IQA387b5uypbTrSv5sG3FKiaAa8eX6_T2KWQi4L1RweZ1UM?e=q1vJVO"
+           target="_blank" rel="noopener noreferrer">
+           View DCF Model ↗
+        </a>
+
+    </article>
+
+    <!-- FUTURE PRIVATE EQUITY PROJECTS -->
+
+    <article class="research-project">
+
+        <div>
+            <span class="category">Private Equity</span>
+            <h3>Acquisition Case Studies</h3>
+        </div>
+
+        <p>
+            Future research exploring the acquisition
+            process, business valuation and leveraged
+            buyout modeling.
+        </p>
+
+        <span class="planned">Planned Research</span>
+
+    </article>
 
 </section>
 
 <!-- CREDENTIALS -->
 
-<section id="credentials">
+<section id="credentials" class="section two-column">
 
-    <div class="container">
+    <h2>Credentials</h2>
 
-        <div class="section-heading">
-            <h2>Credentials</h2>
-        </div>
+    <div>
 
-        <!-- GOLDMAN SACHS CONTROLLERS -->
+        <article class="credential">
 
-        <div class="credential">
-
-            <div class="credential-name">
-                Controllers Job Simulation
+            <div>
+                <h3>Controllers Job Simulation</h3>
+                <p class="issuer">Goldman Sachs · Forage</p>
             </div>
 
-            <div class="issuer">
-                Goldman Sachs · Forage
-            </div>
-
-            <a class="certificate-link"
-               href="https://www.theforage.com/completion-certificates/MBA4MnZTNFEoJZGnk/vjFao7z4tXKe2EwvK_MBA4MnZTNFEoJZGnk_6b08590c6fecd245ad7f8753_1796505645553_completion_certificate.pdf"
-               target="_blank" rel="noopener"
-               aria-label="View Controllers Job Simulation certificate">
-                View Certificate
+            <a href="https://www.theforage.com/completion-certificates/MBA4MnZTNFEoJZGnk/vjFao7z4tXKe2EwvK_MBA4MnZTNFEoJZGnk_6b08590c6fecd245ad7f8753_1796505645553_completion_certificate.pdf"
+               target="_blank" rel="noopener noreferrer">
+               Certificate ↗
             </a>
 
-        </div>
+        </article>
 
-        <!-- GOLDMAN SACHS RISK -->
+        <article class="credential">
 
-        <div class="credential">
-
-            <div class="credential-name">
-                Risk Job Simulation
+            <div>
+                <h3>Risk Job Simulation</h3>
+                <p class="issuer">Goldman Sachs · Forage</p>
             </div>
 
-            <div class="issuer">
-                Goldman Sachs · Forage
-            </div>
-
-            <a class="certificate-link"
-               href="https://www.theforage.com/completion-certificates/MBA4MnZTNFEoJZGnk/ETGMhLB5eCrYjcH8o_MBA4MnZTNFEoJZGnk_6b08590c6fecd245ad7f8753_1796496342810_completion_certificate.pdf"
-               target="_blank" rel="noopener"
-               aria-label="View Risk Job Simulation certificate">
-                View Certificate
+            <a href="https://www.theforage.com/completion-certificates/MBA4MnZTNFEoJZGnk/ETGMhLB5eCrYjcH8o_MBA4MnZTNFEoJZGnk_6b08590c6fecd245ad7f8753_1796496342810_completion_certificate.pdf"
+               target="_blank" rel="noopener noreferrer">
+               Certificate ↗
             </a>
 
-        </div>
+        </article>
 
-        <!-- KPMG -->
+        <article class="credential">
 
-        <div class="credential">
-
-            <div class="credential-name">
-                Experience a Day with KPMG Audit &amp;
-                Assurance Job Simulation
+            <div>
+                <h3>Experience a Day with KPMG Audit &amp; Assurance Job Simulation</h3>
+                <p class="issuer">KPMG · Forage</p>
             </div>
 
-            <div class="issuer">
-                KPMG · Forage
-            </div>
-
-            <a class="certificate-link"
-               href="https://www.theforage.com/completion-certificates/2ZrzqsiALQC78cWrW/bNotYLkg7a9SK42vB_2ZrzqsiALQC78cWrW_6b08590c6fecd245ad7f8753_1796488519670_completion_certificate.pdf"
-               target="_blank" rel="noopener"
-               aria-label="View KPMG Job Simulation certificate">
-                View Certificate
+            <a href="https://www.theforage.com/completion-certificates/2ZrzqsiALQC78cWrW/bNotYLkg7a9SK42vB_2ZrzqsiALQC78cWrW_6b08590c6fecd245ad7f8753_1796488519670_completion_certificate.pdf"
+               target="_blank" rel="noopener noreferrer">
+               Certificate ↗
             </a>
 
-        </div>
+        </article>
 
-        <!-- OPENAI FOUNDATIONS -->
+        <article class="credential">
 
-        <div class="credential">
-
-            <div class="credential-name">
-                AI Foundations
+            <div>
+                <h3>AI Foundations</h3>
+                <p class="issuer">OpenAI Academy</p>
             </div>
 
-            <div class="issuer">
-                OpenAI Academy
-            </div>
-
-            <a class="certificate-link"
-               href="https://oaiacademy.credential.net/8ee29753-2874-4994-b9be-182e7656aaac#acc.m2ughUiD"
-               target="_blank" rel="noopener"
-               aria-label="View AI Foundations badge">
-                View Credential
+            <a href="https://oaiacademy.credential.net/8ee29753-2874-4994-b9be-182e7656aaac#acc.m2ughUiD"
+               target="_blank" rel="noopener noreferrer">
+               Badge ↗
             </a>
 
-        </div>
+        </article>
 
-        <!-- OPENAI AGENTS -->
+        <article class="credential">
 
-        <div class="credential">
-
-            <div class="credential-name">
-                Agents and Workflows
+            <div>
+                <h3>Agents and Workflows</h3>
+                <p class="issuer">OpenAI Academy</p>
             </div>
 
-            <div class="issuer">
-                OpenAI Academy
-            </div>
-
-            <a class="certificate-link"
-               href="https://oaiacademy.credential.net/6ad3c628-2863-4a87-9b1f-ad6371d4379a#acc.ScoFRKGV"
-               target="_blank" rel="noopener"
-               aria-label="View Agents and Workflows badge">
-                View Credential
+            <a href="https://oaiacademy.credential.net/6ad3c628-2863-4a87-9b1f-ad6371d4379a#acc.ScoFRKGV"
+               target="_blank" rel="noopener noreferrer">
+               Badge ↗
             </a>
 
-        </div>
+        </article>
 
     </div>
 
@@ -776,32 +655,37 @@ a:focus-visible {
 
 </main>
 
-<!-- FOOTER -->
+<!-- CONTACT -->
 
-<footer>
+<footer id="contact">
 
-    <div class="container footer-layout">
+    <div class="container">
 
-        <div>
-            <div class="footer-name">
-                Leonardo Dietrich
+        <div class="contact-layout">
+
+            <h2>Contact</h2>
+
+            <div class="contact-details">
+
+                <a href="mailto:leonardo.f.dietrich@gmail.com">
+                    leonardo.f.dietrich@gmail.com
+                </a>
+
+                <a href="https://www.linkedin.com/in/leonardofdietrich/"
+                   target="_blank" rel="noopener noreferrer">
+                    linkedin.com/in/leonardofdietrich
+                </a>
+
             </div>
 
-            <p>Independent Investment Research</p>
-
-            <p>
-                Educational research. Not investment advice.
-            </p>
-
-            <p>&copy; 2026 Leonardo Dietrich.</p>
         </div>
 
-        <div>
-            <a class="footer-link"
-               href="https://www.linkedin.com/in/leonardodietrich1012/"
-               target="_blank" rel="noopener">
-                Connect on LinkedIn
-            </a>
+        <div class="footer-bottom">
+
+            <span>© 2026 Leonardo Dietrich</span>
+
+            <span>Independent research for educational purposes.</span>
+
         </div>
 
     </div>
